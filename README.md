@@ -1,7 +1,7 @@
 # GustavoCode 2.0 — Rediseño V2
 
-Primera versión del nuevo frontend de GustavoCode, para revisión en la rama `redesign-v2`.
-La rama `main` conserva la referencia de la web pública anterior. No se ha modificado Hostinger.
+GustavoCode 2.0, integrado en la rama principal `main` para su revisión en GitHub Pages.
+La versión anterior se conserva en el historial de Git (commit `94a58309bf3315c361512f8141f86a3cdaa9ffa9`). No se ha modificado Hostinger.
 
 ## Qué incluye
 
@@ -17,7 +17,7 @@ La rama `main` conserva la referencia de la web pública anterior. No se ha modi
 Descarga la rama o clona el repositorio y ejecuta:
 
 ```bash
-git checkout redesign-v2
+git checkout main
 python3 -m http.server 8000
 ```
 
