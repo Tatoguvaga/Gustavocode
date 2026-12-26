@@ -1,44 +1,20 @@
 <!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cuéntame por WhatsApp qué necesita tu empresa y solicita un presupuesto para crear o renovar tu página web.">
-    <meta name="theme-color" content="#0b0d10">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="es_ES">
-    <meta property="og:site_name" content="Gustavo Varelas">
-    <meta property="og:title" content="Presupuesto de diseño web por WhatsApp | Gustavo Varelas">
-    <meta property="og:description" content="Cuéntame por WhatsApp qué necesita tu empresa y solicita un presupuesto para crear o renovar tu página web.">
-    <title>Presupuesto de diseño web por WhatsApp | Gustavo Varelas</title>
-    <link rel="stylesheet" href="site.css">
-    <link rel="canonical" href="https://gustavocode.es/contacto.html">
-    <meta property="og:url" content="https://gustavocode.es/contacto.html">
-</head>
-<body id="arriba" class="page-contacto">
-    <a class="skip" href="#contenido">Saltar al contenido</a>
-    <header>
-        <a class="brand" href="index.html"><span aria-hidden="true">GV</span> Gustavo Varelas</a>
-        <nav aria-label="Principal">
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="index.html#servicios">Servicios</a></li>
-                <li><a href="contacto.html" aria-current="page">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main id="contenido" class="mainInicio">
-        <section id="contacto">
-            <h1>Hablemos<span>.</span></h1>
-            <p class="intro">Cuéntame a qué se dedica tu empresa y qué quieres conseguir con tu web. Si ya tienes una página o un perfil en redes sociales, envíame el enlace por WhatsApp para preparar tu presupuesto.</p>
-            <div class="contact-links">
-                <a href="https://wa.me/34603330174?text=Hola%20Gustavo%2C%20me%20interesa%20una%20web%20para%20mi%20negocio.%20%C2%BFPodemos%20hablar%20de%20un%20presupuesto%3F" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
-            </div>
-        </section>
-    </main>
-    <footer>
-        <p>© 2025 Gustavo. <em>Llámame, y yo te responderé. Jeremías 33:3 </em></p>
-        <a class="back" href="#arriba">Volver arriba ↑</a>
-    </footer>
-</body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101412"><meta name="description" content="Contacta con GustavoCode para crear o renovar la web de tu negocio."><title>Contacto — GustavoCode</title><link rel="stylesheet" href="site.css"><script src="site.js" defer></script><script src="contacto.js" defer></script></head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="topbar"><div class="shell nav-inner"><a class="brand" href="index.html"><span class="brand-mark">G<span>.</span></span><span>Gustavo<span class="accent">Code</span></span></a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menú ☰</button><nav id="navigation" aria-label="Principal"><a href="index.html#servicios">Servicios</a><a href="index.html#demos">Demos</a><a href="index.html#presupuesto">Presupuesto</a><a href="index.html#sobre-mi">Sobre mí</a></nav><a class="button button-outline nav-cta" href="index.html">Volver al inicio ↗</a></div></header>
+<main id="contenido" class="contact-main shell"><div class="contact-layout">
+<div><p class="eyebrow"><span class="status-dot"></span> Hablemos de tu negocio</p><h1>Tu próximo<br>proyecto <em>empieza aquí.</em></h1><p>Cuéntame qué necesita tu empresa. Prepararemos una propuesta según tus objetivos, el presupuesto y las funcionalidades que quieras incorporar.</p><a class="back-link" href="https://wa.me/34603330174?text=Hola%20Gustavo%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener noreferrer">Abrir WhatsApp directamente ↗</a><br><a class="back-link" href="index.html#presupuesto">← Calcular una estimación</a></div>
+<form class="contact-box" id="contact-form"><h2>Cuéntame tu idea</h2>
+<div class="field"><label for="contact-name">Nombre</label><input id="contact-name" name="name" autocomplete="given-name" maxlength="80" required placeholder="Tu nombre"></div>
+<div class="field"><label for="contact-business">Empresa o negocio</label><input id="contact-business" name="business" autocomplete="organization" maxlength="120" placeholder="Nombre del negocio"></div>
+<div class="field"><label for="contact-kind">¿Qué necesitas?</label><select id="contact-kind" name="kind"><option>Una nueva página web</option><option>Renovar mi web</option><option>Catálogo o tienda</option><option>CRM o aplicación web</option><option>Mantenimiento</option><option>Otro proyecto</option></select></div>
+<div class="field"><label for="contact-message">Detalles del proyecto</label><textarea id="contact-message" name="message" maxlength="1500" required placeholder="Cuéntame a qué se dedica tu negocio y qué te gustaría conseguir..."></textarea></div>
+<p class="form-note">Al continuar, se abrirá WhatsApp con el mensaje preparado. No se guarda el formulario en esta web.</p>
+<button class="button button-primary button-full" type="submit">Continuar por WhatsApp ↗</button>
+<p class="feedback" id="contact-feedback" aria-live="polite"></p>
+</form>
+</div></main>
+<footer class="footer"><div class="shell footer-inner"><a class="brand" href="index.html"><span class="brand-mark">G<span>.</span></span><span>Gustavo<span class="accent">Code</span></span></a><div class="faith"><p>© <span id="year">2026</span> Gustavo Varelas</p><p>Llámame, y yo te responderé. <cite>Jeremías 33:3</cite></p></div></div></footer>
+</body></html>

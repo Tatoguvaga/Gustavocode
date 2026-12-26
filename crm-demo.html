@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#101412"><title>CRM de demostración — GustavoCode</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="crm.css"><script src="site.js" defer></script><script src="crm.js" defer></script></head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="topbar"><div class="shell nav-inner"><a class="brand" href="index.html"><span class="brand-mark">G<span>.</span></span><span>Gustavo<span class="accent">Code</span></span></a><a href="index.html#servicios" class="button button-outline">← Volver a servicios</a></div></header>
+<main id="contenido" class="shell crm-main">
+<div class="crm-heading"><div><p class="eyebrow"><span class="status-dot"></span> CRM · Demostración</p><h1>Tu negocio,<br><em>bajo control.</em></h1><p>Un ejemplo interactivo de cómo organizar oportunidades comerciales y seguir el estado de cada presupuesto.</p></div><a class="button button-primary" href="contacto.html">Consultar CRM a medida ↗</a></div>
+<p class="demo-alert"><strong>Modo de prueba.</strong> Los registros iniciales son ficticios. Usa solo datos inventados; esta demo no tiene usuarios ni seguridad de acceso y guarda temporalmente los cambios en esta pestaña.</p>
+<div class="stats-grid" aria-live="polite">
+<article><p>Oportunidades</p><strong id="stat-count">0</strong><small>Registros de ejemplo</small></article>
+<article><p>Presupuestado</p><strong id="stat-quote">0 €</strong><small>Enviado o ganado</small></article>
+<article><p>Cerrado</p><strong id="stat-won">0 €</strong><small>Proyectos ganados</small></article>
+<article><p>Pendientes</p><strong id="stat-open">0</strong><small>Por contactar o en seguimiento</small></article>
+</div>
+<div class="crm-workspace">
+<section class="crm-panel"><div class="panel-heading"><div><h2>Oportunidades</h2><p>Filtra, consulta y cambia el estado.</p></div><button id="reset-demo" type="button" class="button button-outline">Restaurar ejemplo</button></div>
+<div class="crm-filters"><div class="field"><label for="lead-search">Buscar negocio</label><input id="lead-search" type="search" placeholder="Buscar ejemplo..." maxlength="100"></div><div class="field"><label for="lead-filter">Estado</label><select id="lead-filter"><option value="all">Todos</option><option>Nuevo</option><option>Contactado</option><option>Presupuesto enviado</option><option>Ganado</option></select></div></div>
+<div id="crm-list" class="crm-list"></div><p id="crm-empty" hidden class="empty-note">No hay oportunidades con estos filtros.</p></section>
+<section class="crm-panel"><h2>Crear oportunidad ficticia</h2><p class="panel-subtitle">Prueba cómo registrarías una visita comercial.</p>
+<form id="lead-form">
+<div class="field"><label for="lead-name">Negocio de ejemplo</label><input id="lead-name" name="name" required maxlength="80" placeholder="Ej. Negocio ficticio"></div>
+<div class="field"><label for="lead-sector">Sector</label><select id="lead-sector" name="sector"><option>Barbería</option><option>Estética</option><option>Automoción</option><option>Restauración</option><option>Otro</option></select></div>
+<div class="field"><label for="lead-value">Importe orientativo (€)</label><input id="lead-value" name="value" type="number" min="0" max="1000000" step="1" value="299" required></div>
+<div class="field"><label for="lead-status">Estado inicial</label><select id="lead-status" name="status"><option>Nuevo</option><option>Contactado</option><option>Presupuesto enviado</option><option>Ganado</option></select></div>
+<button type="submit" class="button button-primary button-full">Añadir oportunidad</button>
+<p class="feedback" id="crm-feedback" aria-live="polite"></p>
+</form>
+</section>
+</div>
+<section class="crm-next"><div><h2>¿El siguiente paso?</h2><p>Una versión real para tu empresa requerirá autenticación, permisos, base de datos y copias seguras. Esta muestra no está conectada al servidor de GustavoCode.</p></div><a class="button button-outline" href="contacto.html">Hablemos ↗</a></section>
+</main>
+<footer class="footer"><div class="shell footer-inner"><a class="brand" href="index.html"><span class="brand-mark">G<span>.</span></span><span>Gustavo<span class="accent">Code</span></span></a><div class="faith"><p>© <span id="year">2026</span> Gustavo Varelas · CRM demostrativo</p></div></div></footer>
+</body></html>
