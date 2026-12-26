@@ -1,0 +1,18 @@
+# Ajustes locales y datos de servidor
+.env
+.env.*
+!.env.example
+private/
+config/db.php
+config/mail.php
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.log
+backups/
+node_modules/
+.DS_Store
+Thumbs.db
