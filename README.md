@@ -72,3 +72,5 @@ Después del despliegue: verificar el dominio en Google Search Console, enviar `
 - `assets/gv-favicon.svg` y `assets/gv-favicon.png`: icono para pestañas y compatibilidad.
 - `assets/logo-gustavocode.webp`: versión comercial aprobada, también utilizada en los datos estructurados de la organización.
 - `assets/logo-gustavo-varelas.webp`: marca personal aprobada, mostrada en Sobre mí.
+
+En «Sobre mí», el símbolo GV se muestra con profundidad y rotación CSS 3D. El nombre permanece fijo y se puede pausar el giro. Con la preferencia de movimiento reducido o sin soporte 3D se muestra el logotipo personal estático.

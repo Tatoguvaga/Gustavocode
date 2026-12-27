@@ -67,3 +67,11 @@ for filename in pages:
 assert 'src="assets/logo-gustavo-varelas.webp"' in Path('index.html').read_text()
 assert Path('assets/logo-gustavocode.webp').is_file()
 print('Brand identity: header and footer mark, favicon and personal logo OK')
+
+# 3D personal mark is accessible and has a static fallback.
+home=Path('index.html').read_text(); css=Path('site.css').read_text()
+assert 'class="gv-rotor"' in home and home.count('class="gv-layer')==15
+assert 'id="gv-motion-pause"' in home and 'for="gv-motion-pause"' in home
+assert '@keyframes gv-spin' in css and 'rotateY(360deg)' in css and 'transform-style:preserve-3d' in css
+assert 'animation-play-state:paused' in css and '.gv-static-logo' in css and 'prefers-reduced-motion:reduce' in css
+print('Personal logo rotation: extrusion layers, pause control and reduced motion fallback OK')
