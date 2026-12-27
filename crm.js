@@ -4,7 +4,7 @@ const seed=[
   {id:"sample1",name:"Barbería de ejemplo",sector:"Barbería",value:299,status:"Nuevo"},
   {id:"sample2",name:"Estudio de belleza ficticio",sector:"Estética",value:499,status:"Contactado"},
   {id:"sample3",name:"Concesionario de muestra",sector:"Automoción",value:1248,status:"Presupuesto enviado"},
-  {id:"sample4",name:"Restaurante de prueba",sector:"Restauración",value:598,status:"Ganado"}
+  {id:"sample4",name:"Restaurante de prueba",sector:"Hostelería",value:598,status:"Ganado"}
 ];
 const storageKey="gustavocode-crm-demo-v1";
 const initial=()=>seed.map(row=>({...row}));
@@ -12,7 +12,7 @@ function validLead(row){return row&&typeof row.id==="string"&&typeof row.name===
 let leads=initial();
 try{
   const stored=JSON.parse(sessionStorage.getItem(storageKey)||"null");
-  if(Array.isArray(stored)&&stored.every(validLead))leads=stored;
+  if(Array.isArray(stored)&&stored.every(validLead))leads=stored.map(row=>({...row,sector:row.sector==="Restauración"?"Hostelería":row.sector}));
 }catch{}
 function save(){try{sessionStorage.setItem(storageKey,JSON.stringify(leads));}catch{}}
 function render(){
