@@ -57,3 +57,13 @@ for filename,url in expected.items():
 for filename in ('demo.html','crm-demo.html'):
     assert 'name="robots" content="noindex"' in Path(filename).read_text(),filename
 print('SEO: titles, canonical URLs, sitemap, robots, JSON-LD and demo noindex OK')
+
+for filename in pages:
+    content=Path(filename).read_text()
+    assert 'href="assets/gv-favicon.svg"' in content, filename
+    assert 'href="assets/gv-favicon.png"' in content, filename
+    if 'class="brand"' in content:
+        assert 'src="assets/gv-mark.svg"' in content, filename
+assert 'src="assets/logo-gustavo-varelas.webp"' in Path('index.html').read_text()
+assert Path('assets/logo-gustavocode.webp').is_file()
+print('Brand identity: header and footer mark, favicon and personal logo OK')

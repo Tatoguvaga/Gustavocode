@@ -65,3 +65,10 @@ La versión de GitHub Pages es una vista de revisión. Las URL canónicas, Open 
 Antes de la publicación definitiva: comprobar que las cuatro URL canónicas devuelven 200, revisar títulos y descripciones, validar los datos estructurados, comparar la política de robots existente y comprobar la versión móvil. Si no se desea que el entorno de revisión se indexe, servirlo con una política de no indexación independiente de producción (no copiar un noindex de preproducción al dominio público).
 
 Después del despliegue: verificar el dominio en Google Search Console, enviar `https://gustavocode.es/sitemap.xml`, inspeccionar las páginas y revisar cobertura, rendimiento y búsquedas reales. El sitemap facilita el descubrimiento; no garantiza indexación ni posición.
+
+## Identidad visual GustavoCode
+
+- `assets/gv-mark.svg`: monograma GV vectorial utilizado en cabecera y pie.
+- `assets/gv-favicon.svg` y `assets/gv-favicon.png`: icono para pestañas y compatibilidad.
+- `assets/logo-gustavocode.webp`: versión comercial aprobada, también utilizada en los datos estructurados de la organización.
+- `assets/logo-gustavo-varelas.webp`: marca personal aprobada, mostrada en Sobre mí.
