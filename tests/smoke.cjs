@@ -18,8 +18,8 @@ class El{
 }
 function context(nodes={},collection={},options={}){
  const document=new El();document.body=new El();document.querySelector=s=>nodes[s]||null;document.querySelectorAll=s=>collection[s]||[];document.createElement=()=>new El();document.createTextNode=t=>({textContent:t});
- const memory=new Map();
- const ctx=vm.createContext({document,window:{location:{}},location:{search:options.search||""},URLSearchParams,sessionStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},crypto:{randomUUID:()=>"test-id"},FormData:class{constructor(el){this.data=el.formData||{};}get(k){return this.data[k];}}});
+ const memory=options.memory||new Map();
+ const ctx=vm.createContext({document,window:{location:{}},location:{search:options.search||""},URLSearchParams,sessionStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)},crypto:{randomUUID:()=>"test-id"},FormData:class{constructor(el){this.data=el.formData||{};}get(k){return this.data[k];}}});
  vm.runInContext(code("site.js"),ctx);return ctx;
 }
 {
@@ -58,12 +58,16 @@ console.log("Demo: all four sectors, invalid sector fallback, selection and simu
  const ids=["stat-count","stat-quote","stat-won","stat-open","lead-search","lead-filter","crm-list","crm-empty","lead-form","crm-feedback","reset-demo"];
  const nodes=Object.fromEntries(ids.map(id=>["#"+id,new El()]));
  nodes["#lead-filter"].value="all";
- const ctx=context(nodes);
+ const memory=new Map([["gustavocode-crm-demo-v1","[]"],["unrelated","keep"]]);
+ const ctx=context(nodes,{}, {memory});
  vm.runInContext(code("crm.js"),ctx);
+ assert.equal(memory.has("gustavocode-crm-demo-v1"),false);assert.equal(memory.get("unrelated"),"keep");
  assert.equal(nodes["#stat-count"].textContent,"4");
+ nodes["#lead-form"].formData={name:"Prueba",sector:"Desconocido",value:"1",status:"Ganado"};nodes["#lead-form"].fire("submit");assert.equal(nodes["#stat-count"].textContent,"4");
+ nodes["#lead-form"].formData={name:"x".repeat(81),sector:"Otro",value:"1",status:"Ganado"};nodes["#lead-form"].fire("submit");assert.equal(nodes["#stat-count"].textContent,"4");
  nodes["#lead-form"].formData={name:"Negocio inventado",sector:"Otro",value:"600",status:"Ganado"};
  nodes["#lead-form"].fire("submit");
- assert.equal(nodes["#stat-count"].textContent,"5");
+ assert.equal(nodes["#stat-count"].textContent,"5");assert.equal(memory.has("gustavocode-crm-demo-v1"),false);
  assert.equal(nodes["#stat-won"].textContent,"1198 €");
  nodes["#lead-search"].value="inventado";nodes["#lead-search"].fire("input");assert.equal(nodes["#crm-list"].children.length,1);
  const select=nodes["#crm-list"].children[0].children[1];select.value="Nuevo";select.fire("change");
@@ -76,5 +80,8 @@ console.log("Demo: all four sectors, invalid sector fallback, selection and simu
  const nodes={"#contact-form":form,"#contact-feedback":new El()};
  const ctx=context(nodes);vm.runInContext(code("contacto.js"),ctx);form.fire("submit");
  assert.match(decodeURIComponent(ctx.window.location.href),/Nombre: Gustavo/);
+ const previous=ctx.window.location.href;
+ form.formData={name:"Gustavo",business:"Ejemplo",kind:"https://invalid.example",message:"Demo"};form.fire("submit");assert.equal(ctx.window.location.href,previous);
+ form.formData={name:"",business:"Ejemplo",kind:"Una nueva página web",message:"Demo"};form.fire("submit");assert.equal(ctx.window.location.href,previous);
  console.log("Contact: pre-filled WhatsApp message OK");
 }

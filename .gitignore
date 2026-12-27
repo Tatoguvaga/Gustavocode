@@ -16,3 +16,18 @@ backups/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# No publicar copias de producción, credenciales ni datos de clientes
+*.bak
+*.backup
+*.dump
+*.db
+*.sql.zip
+*.sql.tar.gz
+*.p12
+*.pfx
+*.secret
+secrets/
+auth/config.php
+auth/
+privado/

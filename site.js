@@ -40,7 +40,8 @@ if(year) year.textContent = new Date().getFullYear();
 const preview = $("#preview-page");
 if(preview){
   const render = key => {
-    const data=GC.sectors[key]; if(!data)return;
+    if(!Object.hasOwn(GC.sectors,key))return;
+    const data=GC.sectors[key];
     preview.dataset.theme=key;
     $("#mock-brand").textContent=data.brand;
     $("#mock-kicker").textContent=data.kicker;
@@ -75,6 +76,7 @@ if (quoteForm) {
   let quoteText="";
   function updateQuote(){
     const plan=$('input[name="plan"]:checked',quoteForm);
+    if(!plan){feedback.textContent="Selecciona un tipo de web.";return;}
     const choices=[plan,...$$('input[name="extra"]:checked',quoteForm)];
     let sum=0;items.replaceChildren();
     choices.forEach(input=>{
@@ -96,7 +98,7 @@ if (quoteForm) {
     try {
       if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(quoteText);
       else {
-        const input=document.createElement("textarea");input.value=quoteText;input.style.position="fixed";input.style.opacity="0";document.body.append(input);input.select();
+        const input=document.createElement("textarea");input.value=quoteText;input.className="clipboard-copy-helper";document.body.append(input);input.select();
         const ok=document.execCommand("copy");input.remove();if(!ok)throw Error("copy");
       }
       feedback.textContent="Estimación copiada.";

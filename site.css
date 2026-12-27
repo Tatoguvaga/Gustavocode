@@ -260,3 +260,21 @@ legend{font-size:1.05rem;font-weight:760;margin-bottom:13px;letter-spacing:-.02e
 @media(max-width:520px){.about-emblem.gv-personal-logo{padding:18px 10px 12px;min-height:245px;}.gv-stage{width:min(76%,175px);}}
 @media(prefers-reduced-motion:reduce){.gv-personal-logo .gv-stage,.gv-personal-logo .gv-personal-wordmark,.gv-personal-logo .gv-motion-toggle,.gv-personal-logo .gv-motion-checkbox{display:none}.about-emblem.gv-personal-logo>img.gv-static-logo{display:block}.about-emblem.gv-personal-logo{min-height:0;padding:0;background:#101612;}}
 @supports not (transform-style:preserve-3d){.gv-personal-logo .gv-stage,.gv-personal-logo .gv-personal-wordmark,.gv-personal-logo .gv-motion-toggle,.gv-personal-logo .gv-motion-checkbox{display:none}.about-emblem.gv-personal-logo>img.gv-static-logo{display:block}.about-emblem.gv-personal-logo{min-height:0;padding:0;background:#101612;}}
+
+/* Static properties replace inline styles so the CSP can forbid inline CSS. */
+.gv-rotor>.gv-layer:nth-child(1){--z:-10.5px;}
+.gv-rotor>.gv-layer:nth-child(2){--z:-9px;}
+.gv-rotor>.gv-layer:nth-child(3){--z:-7.5px;}
+.gv-rotor>.gv-layer:nth-child(4){--z:-6px;}
+.gv-rotor>.gv-layer:nth-child(5){--z:-4.5px;}
+.gv-rotor>.gv-layer:nth-child(6){--z:-3px;}
+.gv-rotor>.gv-layer:nth-child(7){--z:-1.5px;}
+.gv-rotor>.gv-layer:nth-child(8){--z:0px;}
+.gv-rotor>.gv-layer:nth-child(9){--z:1.5px;}
+.gv-rotor>.gv-layer:nth-child(10){--z:3px;}
+.gv-rotor>.gv-layer:nth-child(11){--z:4.5px;}
+.gv-rotor>.gv-layer:nth-child(12){--z:6px;}
+.gv-rotor>.gv-layer:nth-child(13){--z:7.5px;}
+.gv-rotor>.gv-layer:nth-child(14){--z:9px;}
+.gv-rotor>.gv-layer:nth-child(15){--z:10.5px;}
+.clipboard-copy-helper{position:fixed;opacity:0;pointer-events:none;inset:auto;}

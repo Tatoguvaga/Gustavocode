@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#101412"><title>CRM de demostración — GustavoCode</title><link rel="icon" type="image/png" sizes="192x192" href="assets/gv-favicon.png"><link rel="icon" type="image/svg+xml" href="assets/gv-favicon.svg"><link rel="stylesheet" href="site.css?v=2.2.0"><link rel="stylesheet" href="crm.css?v=2.0.1"><script src="site.js?v=2.1.0" defer></script><script src="crm.js?v=2.0.2" defer></script></head>
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#101412"><title>CRM de demostración — GustavoCode</title><link rel="icon" type="image/png" sizes="192x192" href="assets/gv-favicon.png"><link rel="icon" type="image/svg+xml" href="assets/gv-favicon.svg"><link rel="stylesheet" href="site.css?v=2.3.0" integrity="sha384-KCXklYKvXf1Tmofc/aSgJ8p5VO0ZOC9jKl87s+l6TAG7S8m4Zc1lWaEOsbS9F71/"><link rel="stylesheet" href="crm.css?v=2.0.1" integrity="sha384-57ToaWcGo34HzmQAR3u8VlJ8o/xAZy/YtxUcuWZSNAEQPS0iSYJ2MbJaqhV91I7S"><script src="site.js?v=2.3.0" integrity="sha384-99kVPcCUtFqZkb/48FGj1qNdSg3VWuPi72iLDDBkmTN1YOmYuGG5zlhgDlWscBr5" defer></script><script src="crm.js?v=2.3.0" integrity="sha384-4Ns5foWjpCFwJLRCuyuVe6GYOtCO1JfpbsOu5aWmaWSslKG2NQIxHxdIpCKlIUXv" defer></script></head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="topbar"><div class="shell nav-inner"><a class="brand" href="./"><img class="brand-mark" src="assets/gv-mark.svg" width="47" height="39" alt=""><span>Gustavo<span class="accent">Code</span></span></a><a href="./#servicios" class="button button-outline">← Volver a servicios</a></div></header>
 <main id="contenido" class="shell crm-main">
 <div class="crm-heading"><div><p class="eyebrow"><span class="status-dot"></span> CRM · Demostración</p><h1>Tu negocio,<br><em>bajo control.</em></h1><p>Un ejemplo interactivo de cómo organizar oportunidades comerciales y seguir el estado de cada presupuesto.</p></div><a class="button button-primary" href="contacto.html">Consultar CRM a medida ↗</a></div>
-<p class="demo-alert"><strong>Modo de prueba.</strong> Los registros iniciales son ficticios. Usa solo datos inventados; esta demo no tiene usuarios ni seguridad de acceso y guarda temporalmente los cambios en esta pestaña.</p>
+<p class="demo-alert"><strong>Modo de prueba.</strong> Usa únicamente datos inventados. Esta demostración es pública, no está conectada a tu base de datos y los cambios se pierden al recargar la página.</p>
 <div class="stats-grid" aria-live="polite">
 <article><p>Oportunidades</p><strong id="stat-count">0</strong><small>Registros de ejemplo</small></article>
 <article><p>Presupuestado</p><strong id="stat-quote">0 €</strong><small>Enviado o ganado</small></article>
@@ -18,7 +18,7 @@
 <div class="crm-filters"><div class="field"><label for="lead-search">Buscar negocio</label><input id="lead-search" type="search" placeholder="Buscar ejemplo..." maxlength="100"></div><div class="field"><label for="lead-filter">Estado</label><select id="lead-filter"><option value="all">Todos</option><option>Nuevo</option><option>Contactado</option><option>Presupuesto enviado</option><option>Ganado</option></select></div></div>
 <div id="crm-list" class="crm-list"></div><p id="crm-empty" hidden class="empty-note">No hay oportunidades con estos filtros.</p></section>
 <section class="crm-panel"><h2>Crear oportunidad ficticia</h2><p class="panel-subtitle">Prueba cómo registrarías una visita comercial.</p>
-<form id="lead-form">
+<form id="lead-form" method="post" autocomplete="off">
 <div class="field"><label for="lead-name">Negocio de ejemplo</label><input id="lead-name" name="name" required maxlength="80" placeholder="Ej. Negocio ficticio"></div>
 <div class="field"><label for="lead-sector">Sector</label><select id="lead-sector" name="sector"><option>Barbería</option><option>Estética</option><option>Automoción</option><option>Hostelería</option><option>Otro</option></select></div>
 <div class="field"><label for="lead-value">Importe orientativo (€)</label><input id="lead-value" name="value" type="number" min="0" max="1000000" step="1" value="299" required></div>

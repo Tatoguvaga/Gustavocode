@@ -1,0 +1,18 @@
+# PROPUESTA DE CONFIGURACION: no publicar ni renombrar automáticamente a .htaccess.
+# Revisar la configuración real de Hostinger y hacer una copia de su .htaccess.
+# Reglas para páginas estáticas de la raíz, no para el panel privado PHP.
+# Compatible con la sintaxis documentada de Apache 2.4; verificar soporte de LiteSpeed.
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/(index\.html|contacto\.html|demo\.html|crm-demo\.html|diseno-web-empresas\.html|crm-para-empresas\.html)?$" GC_PUBLIC_HTML=1
+  <IfModule mod_headers.c>
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; frame-ancestors 'none'" env=GC_PUBLIC_HTML
+    Header always set X-Frame-Options "DENY" env=GC_PUBLIC_HTML
+    Header always set X-Content-Type-Options "nosniff" env=GC_PUBLIC_HTML
+    Header always set Referrer-Policy "no-referrer" env=GC_PUBLIC_HTML
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" env=GC_PUBLIC_HTML
+  </IfModule>
+</IfModule>
+# No aplicar HSTS, redirecciones, restricciones de acceso ni cambios en cookies sin revisar HTTPS, reglas existentes y el panel privado.
+# Referencias:
+# https://httpd.apache.org/docs/2.4/mod/mod_setenvif.html
+# https://httpd.apache.org/docs/2.4/mod/mod_headers.html

@@ -8,7 +8,7 @@ La versión anterior se conserva en el historial de Git (commit `94a58309bf3315c
 - `index.html`: portada, vista previa móvil/escritorio interactiva, servicios, catálogo de cuatro demos, configurador de presupuesto, proceso y perfil de Gustavo.
 - `demo.html?sector=barberia|estetica|motos|restaurante`: cuatro conceptos ficticios navegables, filtros y simulación de solicitudes.
 - `contacto.html`: formulario que prepara un mensaje de WhatsApp, y enlace directo al contacto público original.
-- `crm-demo.html`: CRM de prueba, con datos ficticios, alta de oportunidad, cambios de estado, filtros y estadísticas. Los cambios se guardan en la sesión del navegador, no en un servidor. No introducir datos reales.
+- `crm-demo.html`: CRM de prueba, con datos ficticios, alta de oportunidad, cambios de estado, filtros y estadísticas. Los cambios viven solo en memoria de la página y se pierden al recargar. No introducir datos reales.
 - `site.css`, `site.js`, `demo.css`, `demo.js`, `contacto.js`, `crm.css`, `crm.js`: código sin dependencias externas.
 - `assets/sectores.webp`: fotografías ficticias generadas para este proyecto, optimizadas como WebP.
 
@@ -74,3 +74,7 @@ Después del despliegue: verificar el dominio en Google Search Console, enviar `
 - `assets/logo-gustavo-varelas.webp`: marca personal aprobada, mostrada en Sobre mí.
 
 En «Sobre mí», el símbolo GV se muestra con profundidad y rotación CSS 3D. El nombre permanece fijo y se puede pausar el giro. Con la preferencia de movimiento reducido o sin soporte 3D se muestra el logotipo personal estático.
+
+## Seguridad (v2.3.0)
+
+La web pública no tiene conexión a MySQL, autenticación ni secretos. Todas las páginas incorporan CSP en HTML, política de referer, formularios sin envío nativo, integridad de recursos locales y validación de entradas. El CRM de demostración no conserva registros en el navegador. Consulta `SECURITY.md` y la propuesta separada de cabeceras para Hostinger; no reemplazar su .htaccess ni desplegar el área privada desde este repositorio.
