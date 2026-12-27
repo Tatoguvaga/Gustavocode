@@ -47,6 +47,7 @@ for filename,url in expected.items():
     assert f'<link rel="canonical" href="{url}">' in content, filename
     assert 'name="description"' in content and 'property="og:title"' in content
     assert not re.search(r'name="robots" content="[^"]*noindex',content),filename
+    assert not re.search(r'\b(Manresa|Barcelona|Bages|Vall[eèé]s)\b', content, re.I), filename
     title=re.search(r'<title>(.*?)</title>',content,re.S).group(1)
     assert title not in public_titles;public_titles.add(title)
     assert len(re.findall(r'<h1(?:\s[^>]*)?>',content,re.I))==1,filename
