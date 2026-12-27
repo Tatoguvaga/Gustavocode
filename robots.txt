@@ -1,0 +1,5 @@
+# Política para el dominio de producción gustavocode.es.
+User-agent: *
+Allow: /
+
+Sitemap: https://gustavocode.es/sitemap.xml

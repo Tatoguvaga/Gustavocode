@@ -22,6 +22,7 @@ for name,page in pages.items():
         parsed=urlparse(ref)
         if parsed.scheme or parsed.netloc:continue
         target=parsed.path or name
+        if target in ('.','./'): target='index.html'
         assert Path(target).exists(),(name,ref)
         if parsed.fragment:assert parsed.fragment in pages[target].ids,(name,ref)
     print(name,': local links and anchors OK')
@@ -29,3 +30,29 @@ for path in Path('.').glob('*.css'):
     for ref in re.findall(r'url\(["\']?(.*?)["\']?\)',path.read_text()):
         assert Path(ref).exists(),(path,ref)
 print('CSS assets OK')
+
+# Verify SEO basics in the indexable pages and sitemap.
+from xml.etree import ElementTree as ET
+import json
+from urllib.parse import urlparse
+origin='https://gustavocode.es/'
+expected={'index.html':origin,'diseno-web-empresas.html':origin+'diseno-web-empresas.html','crm-para-empresas.html':origin+'crm-para-empresas.html','contacto.html':origin+'contacto.html'}
+ns={'sm':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+root=ET.parse('sitemap.xml').getroot()
+assert {loc.text for loc in root.findall('sm:url/sm:loc',ns)}==set(expected.values())
+assert ('Sitemap: '+origin+'sitemap.xml') in Path('robots.txt').read_text()
+public_titles=set()
+for filename,url in expected.items():
+    content=Path(filename).read_text()
+    assert f'<link rel="canonical" href="{url}">' in content, filename
+    assert 'name="description"' in content and 'property="og:title"' in content
+    assert not re.search(r'name="robots" content="[^"]*noindex',content),filename
+    title=re.search(r'<title>(.*?)</title>',content,re.S).group(1)
+    assert title not in public_titles;public_titles.add(title)
+    assert len(re.findall(r'<h1(?:\s[^>]*)?>',content,re.I))==1,filename
+    scripts=re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>',content)
+    assert scripts,filename
+    for script in scripts:assert json.loads(script)['@context']=='https://schema.org'
+for filename in ('demo.html','crm-demo.html'):
+    assert 'name="robots" content="noindex"' in Path(filename).read_text(),filename
+print('SEO: titles, canonical URLs, sitemap, robots, JSON-LD and demo noindex OK')

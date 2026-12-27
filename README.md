@@ -51,3 +51,17 @@ node tests/smoke.cjs
 
 Estas pruebas comprueban enlaces, recursos y la lógica de las interacciones con un DOM simulado.
 No sustituyen la revisión visual en navegadores de escritorio y móvil antes del despliegue.
+
+## SEO y publicación en gustavocode.es
+
+La versión de GitHub Pages es una vista de revisión. Las URL canónicas, Open Graph, datos estructurados y sitemap apuntan al dominio definitivo `https://gustavocode.es/`, no al sitio de demostración en GitHub. Hasta desplegar las páginas en Hostinger, esos destinos nuevos pueden no existir en el dominio final.
+
+- `diseno-web-empresas.html`: servicio de diseño web, catálogos y tiendas online.
+- `crm-para-empresas.html`: servicio de CRM y gestión comercial a medida.
+- `sitemap.xml`: cuatro páginas públicas indexables, excluyendo las demos ficticias.
+- `robots.txt`: preparar en la raíz del dominio definitivo. Revisar y conservar reglas existentes que sean necesarias; no es un mecanismo para proteger archivos privados. En GitHub Pages de proyecto, este archivo dentro de la subruta no controla el rastreo de todo github.io.
+- Las demos y CRM de muestra mantienen `noindex`.
+
+Antes de la publicación definitiva: comprobar que las cuatro URL canónicas devuelven 200, revisar títulos y descripciones, validar los datos estructurados, comparar la política de robots existente y comprobar la versión móvil. Si no se desea que el entorno de revisión se indexe, servirlo con una política de no indexación independiente de producción (no copiar un noindex de preproducción al dominio público).
+
+Después del despliegue: verificar el dominio en Google Search Console, enviar `https://gustavocode.es/sitemap.xml`, inspeccionar las páginas y revisar cobertura, rendimiento y búsquedas reales. El sitemap facilita el descubrimiento; no garantiza indexación ni posición.
